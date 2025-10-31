@@ -41,13 +41,12 @@ String String::merge(const String& other) const
     tmp[newS] = '\0';
     String res(tmp);
     delete[] tmp;
-    counter++;
     return res;
 }
 
 String String::intersect(const String& other) const
 {
-    int maxS = (this->size > other.size ? this->size : other.size);
+    int maxS = max(this->size, other.size);
     char* tmp = new char[maxS + 1];
     int c = 0;
 
@@ -71,7 +70,6 @@ String String::intersect(const String& other) const
     tmp[c] = '\0';
     String res(tmp);
     delete[] tmp;
-    counter++;
     return res;
 }
 
@@ -100,5 +98,74 @@ void String::sortStrings(String arr[], int n)
             }
         }
     }
+}
+
+String String::operator*(const String& other) const
+{
+    int maxS = max(this->size, other.size);
+    char* tmp = new char[maxS + 1];
+    int c = 0;
+
+    for (size_t i = 0; i < this->size; i++) {
+        for (size_t j = 0; j < other.size; j++) {
+            if (this->str[i] == other.str[j]) {
+                bool same = false;
+                for (size_t k = 0; k < c; k++) {
+                    if (this->str[i] == tmp[k]) {
+                        same = true;
+                        break;
+                    }
+                }
+                if (!same) {
+                    tmp[c++] = this->str[i];
+                }
+                break;
+            }
+        }
+    }
+    tmp[c] = '\0';
+    String res(tmp);
+    delete[] tmp;
+    return res;
+}
+
+String String::operator/(const String& other) const
+{
+    return String();
+}
+
+String String::operator+(const String& other) const
+{
+    return String();
+}
+
+bool String::operator<(const String& other) const
+{
+    return false;
+}
+
+bool String::operator>(const String& other) const
+{
+    return false;
+}
+
+bool String::operator<=(const String& other) const
+{
+    return false;
+}
+
+bool String::operator>=(const String& other) const
+{
+    return false;
+}
+
+bool String::operator==(const String& other) const
+{
+    return false;
+}
+
+bool String::operator!=(const String& other) const
+{
+    return false;
 }
 

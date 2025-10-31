@@ -54,6 +54,16 @@ public:
     static void sortStrings(String arr[], int n);
 
     static int getCounter();
+
+    String operator *(const String& other) const;
+    String operator /(const String& other) const;
+    String operator +(const String& other) const;
+    bool operator <(const String& other) const;
+    bool operator >(const String& other) const;
+    bool operator <=(const String& other) const;
+    bool operator >=(const String& other) const;
+    bool operator ==(const String& other) const;
+    bool operator !=(const String& other) const;
 };
 
 inline void String::setSize(const size_t size)
