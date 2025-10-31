@@ -58,6 +58,9 @@ public:
     String operator *(const String& other) const;
     String operator /(const String& other) const;
     String operator +(const String& other) const;
+    String operator+(const char* c) const;
+    String& operator++();
+    String& operator++(int);
     bool operator <(const String& other) const;
     bool operator >(const String& other) const;
     bool operator <=(const String& other) const;
@@ -83,7 +86,7 @@ inline size_t String::getSize() const
 
 inline void String::print() const
 {
-    cout << this->str << "0" << "\t" << this->size << endl;
+    cout << this->str << endl;
 }
 
 inline int String::getCounter() {
